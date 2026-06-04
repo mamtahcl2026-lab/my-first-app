@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>डेटा कलेक्शन टूल</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .form-container { max-width: 500px; background: white; padding: 30px; margin: 20px auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input[type="text"], input[type="number"], input[type="tel"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>📋 डेटा कलेक्शन फॉर्म</h2>
+    <form id="dataForm">
+        <div class="form-group">
+            <label for="name">पूरा नाम:</label>
+            <input type="text" id="name" required placeholder="यहाँ नाम लिखें">
+        </div>
+        <div class="form-group">
+            <label for="phone">मोबाइल नंबर:</label>
+            <input type="tel" id="phone" required placeholder="10 अंकों का नंबर">
+        </div>
+        <div class="form-group">
+            <label for="age">उम्र:</label>
+            <input type="number" id="age" required placeholder="उम्र डालें">
+        </div>
+        <div class="form-group">
+            <label for="location">लोकेशन / क्षेत्र:</label>
+            <input type="text" id="location" required placeholder="शहर या गाँव का नाम">
+        </div>
+        <button type="submit">डेटा सबमिट करें</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('dataForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            नाम: document.getElementById('name').value,
+            मोबाइल: document.getElementById('phone').value,
+            उम्र: document.getElementById('age').value,
+            लोकेशन: document.getElementById('location').value,
+            समय: new Date().toLocaleString()
+        };
+
+        console.log("कलेक्ट किया गया डेटा:", formData);
+        alert("डेटा सफलतापूर्व दर्ज हो गया है! (अभी यह केवल स्क्रीन पर सेव हुआ है)");
+        
+        document.getElementById('dataForm').reset();
+    });
+</script>
+
+</body>
+</html>
